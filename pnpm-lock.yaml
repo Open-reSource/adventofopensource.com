@@ -21,8 +21,8 @@ importers:
         specifier: ^3.7.6
         version: 3.7.6
       '@deramond.dev/astro':
-        specifier: ^0.18.1
-        version: 0.18.1(astro@7.4.13(@types/node@26.6.6)(esbuild@0.28.2)(yaml@2.9.1))
+        specifier: ^0.18.2
+        version: 0.18.2(astro@7.4.13(@types/node@26.6.6)(esbuild@0.28.2)(yaml@2.9.1))
       '@fontsource/courier-prime':
         specifier: ^5.3.0
         version: 5.3.0
@@ -260,8 +260,8 @@ packages:
     resolution: {integrity: sha512-tEj8X2No2A1c9NDnZECxiiJ8TP3vmFlN9tLlLeSaMqVW4tUmVG2R4qpv/eP4zymWxnymYLkLcIYVV0VcWj3RCQ==}
     engines: {node: '>= 20.12.0'}
 
-  '@deramond.dev/astro@0.18.1':
-    resolution: {integrity: sha512-3E8/31zJvFqCqopRAs32lfUJS8lj3IFHcj29+XZSqzK5YuM890xPJdtZGQd7Iu5b4pwejvrhGzZGWbHZodpyHg==}
+  '@deramond.dev/astro@0.18.2':
+    resolution: {integrity: sha512-hFhvfg9P2Lnj/u/pwjesXUD6Xk1UBgrcGzBupPgbB74kPH90v6wifkww/CRA1K0ztEMPRuEnAullkx2f4R+V5Q==}
     engines: {node: '>=22.23.4'}
     peerDependencies:
       astro: ^7.3.0
@@ -2334,7 +2334,7 @@ snapshots:
       fast-wrap-ansi: 0.2.2
       sisteransi: 2.0.0
 
-  '@deramond.dev/astro@0.18.1(astro@7.4.13(@types/node@26.6.6)(esbuild@0.28.2)(yaml@2.9.1))':
+  '@deramond.dev/astro@0.18.2(astro@7.4.13(@types/node@26.6.6)(esbuild@0.28.2)(yaml@2.9.1))':
     dependencies:
       '@deramond.dev/tokens': 0.6.0
       '@fontsource/chakra-petch': 5.3.0
