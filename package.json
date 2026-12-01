@@ -22,7 +22,7 @@
     "@types/konami-code-js": "^0.8.3",
     "astro": "^7.4.13",
     "konami-code-js": "^0.8.3",
-    "sharp": "^0.35.5",
+    "sharp": "^0.35.6",
     "typescript": "^6.0.3"
   },
   "optionalDependencies": {
