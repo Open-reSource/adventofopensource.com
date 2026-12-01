@@ -1,0 +1,4 @@
+# Deploy previews build every day of the calendar, whatever the date, so that a day can be reviewed before it opens.
+# The production build opens one day at a time in December (src/advent.mjs).
+[context.deploy-preview.environment]
+  ADVENT_DAY = "25"

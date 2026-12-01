@@ -1,0 +1,28 @@
+# In December, rebuild the site on Netlify every morning, so that the build opens the new day (src/advent.mjs).
+# 04:00 UTC is 05:00 in Paris (no daylight saving time in December). Scheduled runs can start late when GitHub is busy,
+# so a second run follows at 05:30: building twice changes nothing.
+# Needs the repository secret NETLIFY_BUILD_HOOK, the URL of a build hook on the production branch (Netlify: Site
+# configuration › Build & deploy › Continuous deployment › Build hooks).
+name: Advent daily build
+
+on:
+  schedule:
+    - cron: '0 4 1-25 12 *'
+    - cron: '30 4 1-25 12 *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger the Netlify build
+        env:
+          NETLIFY_BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: |
+          if [ -z "$NETLIFY_BUILD_HOOK" ]; then
+            echo "::error::The NETLIFY_BUILD_HOOK secret is not set."
+            exit 1
+          fi
+          curl --fail --silent --show-error --request POST --data '{}' "$NETLIFY_BUILD_HOOK?trigger_title=Advent+daily+build"

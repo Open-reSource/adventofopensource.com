@@ -3,12 +3,21 @@ import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import deramond from '@deramond.dev/astro/integration';
+import { ADVENT_DAY, dayHref, dayId } from './src/advent.mjs';
 
 // The top bar's numbered links, on the site's own pages and, as the docs tabs, on the days' pages.
 const nav = [
 	{ label: 'Advent', href: '/advent/' },
 	{ label: 'Day 1', href: '/advent/week-1/day-1/' },
 	{ label: 'Open {re}Source', href: 'https://openresource.dev' },
+];
+
+// The four weeks of the calendar, in the sidebar.
+const weeks = [
+	{ label: 'Week 1: The Snowglobe Foundations', days: [1, 2, 3, 4, 5, 6, 7] },
+	{ label: 'Week 2: The Gears of Perfection', days: [8, 9, 10, 11, 12, 13, 14] },
+	{ label: 'Week 3: The Chorus of Contribution', days: [15, 16, 17, 18, 19, 20, 21] },
+	{ label: 'Week 4: The Evergrowing Grove', days: [22, 23, 24, 25] },
 ];
 
 // https://astro.build/config
@@ -47,7 +56,8 @@ export default defineConfig({
 						links: [
 							{ label: 'About', href: '/advent/' },
 							{ label: 'Day 1', href: '/advent/week-1/day-1/' },
-							{ label: 'Day 25', href: '/advent/week-4/day-25/' },
+							// The last day built: today in December, day 25 the rest of the year.
+							...(ADVENT_DAY > 1 ? [{ label: `Day ${ADVENT_DAY}`, href: dayHref(ADVENT_DAY) }] : []),
 						],
 					},
 					{
@@ -67,12 +77,12 @@ export default defineConfig({
 				status: false,
 				tabs: nav,
 				edit: { repo: 'Open-reSource/adventofopensource.com' },
+				// The weeks begun and their days up to the last one built.
 				sidebar: [
 					{ label: 'Advent', items: ['advent'] },
-					{ label: 'Week 1: The Snowglobe Foundations', items: ['advent/week-1/day-1', 'advent/week-1/day-2', 'advent/week-1/day-3', 'advent/week-1/day-4', 'advent/week-1/day-5', 'advent/week-1/day-6', 'advent/week-1/day-7'] },
-					{ label: 'Week 2: The Gears of Perfection', items: ['advent/week-2/day-8', 'advent/week-2/day-9', 'advent/week-2/day-10', 'advent/week-2/day-11', 'advent/week-2/day-12', 'advent/week-2/day-13', 'advent/week-2/day-14'] },
-					{ label: 'Week 3: The Chorus of Contribution', items: ['advent/week-3/day-15', 'advent/week-3/day-16', 'advent/week-3/day-17', 'advent/week-3/day-18', 'advent/week-3/day-19', 'advent/week-3/day-20', 'advent/week-3/day-21'] },
-					{ label: 'Week 4: The Evergrowing Grove', items: ['advent/week-4/day-22', 'advent/week-4/day-23', 'advent/week-4/day-24', 'advent/week-4/day-25'] },
+					...weeks
+						.map(({ label, days }) => ({ label, items: days.filter((day) => day <= ADVENT_DAY).map(dayId) }))
+						.filter((week) => week.items.length > 0),
 				],
 			},
 			og: {
