@@ -6,6 +6,7 @@ import SectionHeader from '@deramond.dev/astro/components/SectionHeader.astro';
 import SiteLayout from '@deramond.dev/astro/layouts/SiteLayout.astro';
 import Banner from '../components/Banner.astro';
 import Runes from '../components/Runes.astro';
+import { ADVENT_DAY, dayHref } from '../advent.mjs';
 ---
 
 <SiteLayout
@@ -18,7 +19,7 @@ import Runes from '../components/Runes.astro';
 	>
 		<Fragment slot="title">Advent of <span class="accent-mark">Open Source</span></Fragment>
 		<Fragment slot="actions">
-			<Button variant="primary" href="/advent/week-4/day-25/">Today's challenge</Button>
+			<Button variant="primary" href={dayHref(ADVENT_DAY)}>Today's challenge</Button>
 			<Button href="/advent/">Participate</Button>
 			<Button variant="quiet" href="https://github.com/Open-reSource/adventofopensource.com">GitHub</Button>
 		</Fragment>
