@@ -1,3 +1,8 @@
+/* The stories' faces, self-hosted like the package's (section 2): IM Fell English 400 and its italic, Grenze Gotisch 700. */
+@import '@fontsource/im-fell-english/400.css';
+@import '@fontsource/im-fell-english/400-italic.css';
+@import '@fontsource/grenze-gotisch/700.css';
+
 /*
  * Advent of Open Source on @deramond.dev/astro (look: 'paper', loaded after the package's styles on every page).
  *
@@ -5,8 +10,8 @@
  *    light and a slate stock on dark (a low-saturation blue-grey), with their grain; the inks and lines cooled to
  *    them; and the event blue #92D1FE in the yellow's place. The blue keeps the yellow's two jobs only: the highlighter behind a phrase (one per
  *    page) and text selection. Runes, the mark, links and structure stay ink.
- * 2. The stories (<Lore>): a plate pressed into the page with a row of punched holes along its top edge, headings typed
- *    in Courier 700, the village's names in italic, the Keeper's words set in from an ink rule.
+ * 2. The stories (<Lore>): a letter on parchment lying on the page, punched along its top edge, the track's rune pressed
+ *    into it as a watermark, the first letter pressed, the words in IM Fell English and the headings in Grenze Gotisch.
  * 3. The site's own pieces: runes, screenshots, the 404.
  */
 
@@ -112,28 +117,112 @@ html[data-look='paper'][data-theme='dark'] {
 }
 
 /* ---------------------------------------------------------------------------------------------- 2. the stories */
-/* <aside class="lore plate">: a plate (a shallow press) holding the letter, its top edge punched with holes 6 px wide
-   and 14 px apart. Each hole is a tiny deboss: the wall in shade at the top left, lit at the bottom right. */
+/* <div class="lore">: a letter on parchment lying on the page (a raised sheet, +1), a warm stock beside the snow and
+   the slate with its grain in umber, its top edge punched with holes 6 px wide and 14 px apart. The track's rune is
+   blind-debossed into it at 200 px as a watermark behind the words (RunePress), the first letter is pressed
+   (GlyphPress), both in the parchment's own press tones. The words are IM Fell English, the headings and the drop cap
+   Grenze Gotisch 700; the village's names italic, the Keeper's words set in from an ink rule.
+   2a. The parchment's tokens, light, dark, and dark before the theme script has run. */
+html[data-look='paper'] {
+	--aoos-parch-field: #efe8d6;
+	--aoos-parch-ink: #1e1710;
+	--aoos-parch-reading: #241c12;
+	--aoos-parch-muted: #5b4b37;
+	--aoos-parch-line: #a6957a;
+	--aoos-parch-grain-fine: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='4' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.26 0 0 0 0 0.18 0 0 0 0 0.08 .33 .33 .33 0 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.72' intercept='-0.324'/%3E%3C/feComponentTransfer%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.7'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23g)'/%3E%3C/svg%3E");
+	--aoos-parch-grain-coarse: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.5' numOctaves='4' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.26 0 0 0 0 0.18 0 0 0 0 0.08 .33 .33 .33 0 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='1.08' intercept='-0.486'/%3E%3C/feComponentTransfer%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.36'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23g)'/%3E%3C/svg%3E");
+	--aoos-parch-shadow: -1px -1px 0 0 #fffdf6, 1px 1px 0 0 rgba(66, 45, 20, 0.25), 4px 4px 9px -2px rgba(15, 23, 38, 0.3);
+	--aoos-parch-hole-floor: #f6f0e2e6;
+	--aoos-parch-hole-shade: rgba(66, 45, 20, 0.3);
+	--aoos-parch-hole-hi: #fffdf6e6;
+	--aoos-parch-press-floor: #f6f0e2e6;
+	--aoos-parch-press-lo: rgba(66, 45, 20, 0.3);
+	--aoos-parch-press-edge: rgba(66, 45, 20, 0.36);
+	--aoos-parch-press-hi: #fffdf6f2;
+	--aoos-parch-press-lip: #fffdf6;
+	--aoos-parch-score: inset 0 1px 0 0 rgba(66, 45, 20, 0.34), inset 0 2px 0 0 rgba(255, 253, 246, 0.95);
+	--aoos-font-family-lore: 'IM Fell English', 'Iowan Old Style', Georgia, serif;
+	--aoos-font-family-lore-title: 'Grenze Gotisch', 'Chakra Petch', serif;
+}
+
+html[data-look='paper'][data-theme='dark'] {
+	--aoos-parch-field: #241e17;
+	--aoos-parch-ink: #efe4cf;
+	--aoos-parch-reading: #e4d9c4;
+	--aoos-parch-muted: #a99d88;
+	--aoos-parch-line: #6e6151;
+	--aoos-parch-grain-fine: var(--paper-stock-grain-fine);
+	--aoos-parch-grain-coarse: var(--paper-stock-grain-coarse);
+	--aoos-parch-shadow: -1px -1px 0 0 rgba(255, 240, 214, 0.3), 1px 1px 0 0 #000000f2, 4px 4px 9px -2px #000000e6;
+	--aoos-parch-hole-floor: rgba(46, 38, 29, 0.92);
+	--aoos-parch-hole-shade: rgba(0, 0, 0, 0.8);
+	--aoos-parch-hole-hi: rgba(255, 240, 214, 0.3);
+	--aoos-parch-press-floor: rgba(46, 38, 29, 0.92);
+	--aoos-parch-press-lo: rgba(0, 0, 0, 0.7);
+	--aoos-parch-press-edge: rgba(0, 0, 0, 0.85);
+	--aoos-parch-press-hi: rgba(255, 240, 214, 0.4);
+	--aoos-parch-press-lip: rgba(255, 240, 214, 0.48);
+	--aoos-parch-score: inset 0 1px 0 0 rgba(0, 0, 0, 0.85), inset 0 2px 0 0 rgba(255, 240, 214, 0.14);
+}
+
+@media (prefers-color-scheme: dark) {
+	html[data-look='paper']:not([data-theme]) {
+		--aoos-parch-field: #241e17;
+		--aoos-parch-ink: #efe4cf;
+		--aoos-parch-reading: #e4d9c4;
+		--aoos-parch-muted: #a99d88;
+		--aoos-parch-line: #6e6151;
+		--aoos-parch-grain-fine: var(--paper-stock-grain-fine);
+		--aoos-parch-grain-coarse: var(--paper-stock-grain-coarse);
+		--aoos-parch-shadow: -1px -1px 0 0 rgba(255, 240, 214, 0.3), 1px 1px 0 0 #000000f2, 4px 4px 9px -2px #000000e6;
+		--aoos-parch-hole-floor: rgba(46, 38, 29, 0.92);
+		--aoos-parch-hole-shade: rgba(0, 0, 0, 0.8);
+		--aoos-parch-hole-hi: rgba(255, 240, 214, 0.3);
+		--aoos-parch-press-floor: rgba(46, 38, 29, 0.92);
+		--aoos-parch-press-lo: rgba(0, 0, 0, 0.7);
+		--aoos-parch-press-edge: rgba(0, 0, 0, 0.85);
+		--aoos-parch-press-hi: rgba(255, 240, 214, 0.4);
+		--aoos-parch-press-lip: rgba(255, 240, 214, 0.48);
+		--aoos-parch-score: inset 0 1px 0 0 rgba(0, 0, 0, 0.85), inset 0 2px 0 0 rgba(255, 240, 214, 0.14);
+	}
+}
+
+/* 2b. The sheet. The presses inside it (the mark, the rune, the drop cap) read the parchment's tones. */
 .lore {
 	position: relative;
 	margin-block: 44px;
-	padding: 46px 48px 40px;
-	color: var(--paper-color-reading);
+	padding: 50px 48px 44px;
+	color: var(--aoos-parch-reading);
+	font: 400 20.5px / 1.6 var(--aoos-font-family-lore);
+	letter-spacing: 0;
+	background:
+		var(--aoos-parch-grain-coarse) 0 0 / var(--paper-grain-size),
+		var(--aoos-parch-grain-fine) 0 0 / var(--paper-grain-size),
+		var(--aoos-parch-field);
+	box-shadow: var(--aoos-parch-shadow);
+	--paper-relief-mark-floor: var(--aoos-parch-press-floor);
+	--paper-relief-mark-lo: var(--aoos-parch-press-lo);
+	--paper-relief-mark-edge: var(--aoos-parch-press-edge);
+	--paper-relief-mark-hi: var(--aoos-parch-press-hi);
+	--paper-relief-mark-lip: var(--aoos-parch-press-lip);
 }
 
+/* The punched top edge: each hole a tiny deboss, the wall in shade at the top left, lit at the bottom right. */
 .lore::before {
 	content: '';
 	position: absolute;
 	inset: 12px 14px auto;
 	height: 8px;
 	background:
-		radial-gradient(circle at 7.4px 4.4px, var(--paper-relief-mark-floor) 0 2.4px, transparent 2.7px) 0 0 / 14px 8px space no-repeat,
-		radial-gradient(circle at 6.4px 3.4px, var(--paper-relief-cut-shade) 0 3px, transparent 3.3px) 0 0 / 14px 8px space no-repeat,
-		radial-gradient(circle at 7.6px 4.6px, var(--paper-relief-cut-hi) 0 3px, transparent 3.3px) 0 0 / 14px 8px space no-repeat;
+		radial-gradient(circle at 7.4px 4.4px, var(--aoos-parch-hole-floor) 0 2.4px, transparent 2.7px) 0 0 / 14px 8px space no-repeat,
+		radial-gradient(circle at 6.4px 3.4px, var(--aoos-parch-hole-shade) 0 3px, transparent 3.3px) 0 0 / 14px 8px space no-repeat,
+		radial-gradient(circle at 7.6px 4.6px, var(--aoos-parch-hole-hi) 0 3px, transparent 3.3px) 0 0 / 14px 8px space no-repeat;
 	pointer-events: none;
 }
 
 .lore > * {
+	position: relative;
+	z-index: 1;
 	max-width: 66ch;
 }
 
@@ -142,23 +231,49 @@ html[data-look='paper'][data-theme='dark'] {
 }
 
 .lore :is(p, li) {
-	color: var(--paper-color-reading);
+	color: var(--aoos-parch-reading);
 }
 
-/* The headings are typed: Courier 700 in sentence case, the letter's own voice. */
+.lore :is(strong, b) {
+	color: var(--aoos-parch-ink);
+}
+
+/* The letterhead: the rune pressed at 176 px, floated to the top-right corner (34 px from the sheet's top, 36 px
+   from its right edge: the padding, less its negative margins), the rune's name beside it, and a scored line across
+   the whole sheet under both. */
+.lore {
+	--aoos-lore-rune: 176px;
+}
+
+.lore > .lore-watermark {
+	float: right;
+	position: static;
+	z-index: auto;
+	max-width: none;
+	margin: -16px -12px 0 28px;
+	pointer-events: none;
+	overflow: visible;
+}
+
+.lore > .lore-watermark + * {
+	margin-top: 0;
+}
+
+/* The headings: Grenze Gotisch 700 in sentence case. */
 .lore :is(h2, h3) {
-	font: 700 22px / 1.3 var(--paper-font-family-read);
-	letter-spacing: 0;
+	font: 700 34px / 1.1 var(--aoos-font-family-lore-title);
+	letter-spacing: 0.01em;
 	text-transform: none;
-	color: var(--paper-color-ink);
+	text-wrap: balance;
+	color: var(--aoos-parch-ink);
 }
 
 .lore h3 {
-	font-size: 19px;
+	font-size: 28px;
 }
 
 .lore > :is(h2, h3):not(:first-child) {
-	margin-top: 1.7em;
+	margin-top: 1.6em;
 }
 
 .lore > .lore-mark + :is(h2, h3),
@@ -167,23 +282,100 @@ html[data-look='paper'][data-theme='dark'] {
 }
 
 .lore > :is(h2, h3) + * {
-	margin-top: 0.7em;
+	margin-top: 0.8em;
+}
+
+/* The rune's name, without its icon (the watermark is the rune), in the gothic: a block as tall as the rune, its words
+   wrapping beside the float, and a score pressed across the sheet along its bottom, in the parchment's tones, under the rune.
+   (.heading-rune--letterhead doubled: above the component's own scoped rules.) */
+.lore .heading-rune.heading-rune--letterhead {
+	position: relative;
+	max-width: none;
+	min-height: var(--aoos-lore-rune);
+}
+
+.lore .heading-rune.heading-rune--letterhead > p {
+	max-width: 66ch;
+}
+
+.lore .heading-rune.heading-rune--letterhead::after {
+	content: '';
+	position: absolute;
+	inset: auto 0 0;
+	height: 2px;
+	box-shadow: var(--aoos-parch-score);
+}
+
+.lore .heading-rune > p > b {
+	font: 700 18px / 1.2 var(--aoos-font-family-lore-title);
+	letter-spacing: 0.03em;
+	text-transform: none;
+	color: var(--aoos-parch-ink);
+}
+
+.lore .heading-rune > p > span {
+	font-size: 16px;
+	color: var(--aoos-parch-muted);
+}
+
+/* The drop cap: the first letter pressed, 64 px in the gothic, the paragraph wrapping round it. */
+.lore > .lore-cap {
+	float: left;
+	max-width: none;
+	margin: 0 12px 0 0;
+	overflow: visible;
+}
+
+/* A float sits where the flow is before the next block's margin, so the cap and its paragraph take the same top
+   margin: the cap's box then starts with the paragraph and its glyph tops out on the first line's capitals. */
+.lore > .lore-cap + * {
+	margin-top: 0;
+}
+
+.lore > .heading-rune + .lore-cap,
+.lore > .heading-rune + .lore-cap + * {
+	margin-top: 24px;
+}
+
+.lore > :is(h2, h3) + .lore-cap,
+.lore > :is(h2, h3) + .lore-cap + * {
+	margin-top: 0.8em;
+}
+
+.lore .lore-cap text {
+	font-family: var(--aoos-font-family-lore-title);
+	font-weight: 700;
 }
 
 /* The village's names: italic, in ink. */
 .lore em {
 	font-style: italic;
-	color: var(--paper-color-ink);
+	color: var(--aoos-parch-ink);
 }
 
-/* The Keeper's words: italic, in ink, set in from a 2 px ink rule; "they say" between two of them, muted. */
-.lore blockquote {
+/* The Keeper's words: italic, in ink, opened by a quotation mark in the gothic hanging in the margin; "they say"
+   between two of them, muted, on the words' own left edge. The margin before a quote is the flow's (:where keeps the
+   reset under the spacing rules above). */
+:where(.lore blockquote) {
 	margin: 0;
-	padding: 0 0 0 22px;
-	border-left: 2px solid var(--paper-color-ink);
+}
+
+.lore blockquote {
+	position: relative;
+	padding: 0 0 0 44px;
+	border: 0;
 	background: none;
 	font-style: italic;
-	color: var(--paper-color-ink);
+	color: var(--aoos-parch-ink);
+}
+
+.lore blockquote::before {
+	content: '\201C';
+	position: absolute;
+	top: -0.16em;
+	left: 0;
+	font: 700 3em / 1 var(--aoos-font-family-lore-title);
+	color: var(--aoos-parch-ink);
 }
 
 .lore blockquote p {
@@ -196,9 +388,9 @@ html[data-look='paper'][data-theme='dark'] {
 
 .lore blockquote + p:has(+ blockquote) {
 	margin-top: 0.5em;
-	padding-left: 24px;
-	font-size: 16.5px;
-	color: var(--paper-color-muted);
+	padding-left: 44px;
+	font-size: 18px;
+	color: var(--aoos-parch-muted);
 }
 
 .lore blockquote + p:has(+ blockquote) + blockquote {
@@ -206,10 +398,15 @@ html[data-look='paper'][data-theme='dark'] {
 }
 
 .lore a {
-	color: var(--paper-color-ink);
+	color: var(--aoos-parch-ink);
+	text-decoration-color: var(--aoos-parch-line);
 }
 
-/* The mark opens the first story, pressed into the plate at 64 px. */
+.lore a:hover {
+	text-decoration-color: currentColor;
+}
+
+/* The mark opens the first story, pressed into the parchment at 64 px. */
 .lore-mark {
 	display: flex;
 	justify-content: center;
@@ -226,22 +423,34 @@ html[data-look='paper'][data-theme='dark'] {
 @media (max-width: 760px) {
 	.lore {
 		margin-inline: -4px;
-		padding: 38px 18px 28px;
+		padding: 40px 18px 30px;
+		font-size: 19px;
 	}
 	.lore::before {
 		inset-inline: 8px;
 	}
+	/* The rune at 112 px, 20 px from the top and 12 px from the edge; the letterhead as tall. */
+	.lore {
+		--aoos-lore-rune: 112px;
+	}
+	.lore > .lore-watermark {
+		width: 112px;
+		height: 112px;
+		margin: -20px -6px 0 16px;
+	}
 	.lore :is(h2, h3) {
-		font-size: 19px;
+		font-size: 28px;
 	}
 	.lore h3 {
-		font-size: 17.5px;
+		font-size: 24px;
 	}
-	.lore blockquote {
-		padding-left: 16px;
-	}
+	.lore blockquote,
 	.lore blockquote + p:has(+ blockquote) {
-		padding-left: 18px;
+		padding-left: 36px;
+	}
+	.lore blockquote::before {
+		font-size: 2.2em;
+		left: 0;
 	}
 }
 

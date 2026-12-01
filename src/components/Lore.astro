@@ -1,17 +1,33 @@
 ---
 /**
- * A day's story, told apart from the challenges: a letter on a plate pressed into the page, its top edge punched
- * (src/styles/site.css, section 2). The rune of the track opens it; `type="logo"` opens it with the mark, pressed.
+ * A day's story, told apart from the challenges: a letter on parchment lying on the page, its top edge punched
+ * (src/styles/site.css, section 2). The track's rune is blind-debossed into the sheet as a watermark behind the words
+ * and its name heads the letter; `type="logo"` opens the day's first story with the mark, pressed, instead. The first
+ * letter of the first paragraph is pressed too (a GlyphPress in the story's heading face) and taken out of the text.
  */
+import GlyphPress from '@deramond.dev/astro/components/GlyphPress.astro';
 import MarkPress from '@deramond.dev/astro/components/MarkPress.astro';
 import HeadingRune from './HeadingRune.astro';
+import RunePress from './RunePress.astro';
 
 interface Props { type?: 'logo' | 'snowflake' | 'snowball' | 'ice' }
 const { type } = Astro.props;
+
+// The drop cap: the first paragraph's first letter, through any inline tags that open it (<em>).
+const html = await Astro.slots.render('default');
+const m = /<p>((?:<[^>]+>)*)([A-Za-z])/.exec(html);
+const before = m ? html.slice(0, m.index) : html;
+const cap = m ? m[2] : '';
+const after = m ? `<p>${m[1]}${html.slice(m.index + m[0].length)}` : '';
+// The cap's box is the glyph's own advance in Grenze Gotisch 700 at 64 px: wide M and W, narrow I and J, the rest.
+const capWidth = /[MW]/.test(cap) ? 62 : /[IJ]/.test(cap) ? 34 : 48;
 ---
 
-<div class="lore plate">
+<div class="lore">
+	{type && type !== 'logo' && <RunePress class="lore-watermark" type={type} size={176} />}
 	{type === 'logo' && <div class="lore-mark"><MarkPress size={64} /></div>}
-	{type && type !== 'logo' && <HeadingRune type={type} />}
-	<slot />
+	{type && type !== 'logo' && <HeadingRune type={type} icon={false} />}
+	<Fragment set:html={before} />
+	{cap && <GlyphPress class="lore-cap" glyph={cap} size={64} width={capWidth} height={60} x={3} y={54} />}
+	<Fragment set:html={after} />
 </div>

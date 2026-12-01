@@ -1,8 +1,9 @@
 ---
 import Rune from './Rune.astro';
 
-interface Props { type: 'snowflake' | 'snowball' | 'ice' }
-const { type } = Astro.props;
+// `icon={false}` prints the words alone: the story presses the rune into its paper instead (Lore → RunePress).
+interface Props { type: 'snowflake' | 'snowball' | 'ice'; icon?: boolean }
+const { type, icon = true } = Astro.props;
 const label = {
 	snowflake: ['Snowflake rune', 'Beginner level for folks starting a new artifact'],
 	snowball: ['Snowball rune', 'Intermediate level for folks wanting to enhance an existing artifact'],
@@ -10,8 +11,8 @@ const label = {
 }[type];
 ---
 
-<div class="heading-rune">
-	<Rune type={type} size={44} />
+<div class:list={['heading-rune', !icon && 'heading-rune--letterhead']}>
+	{icon && <Rune type={type} size={44} />}
 	<p><b>{label[0]}</b><span>{label[1]}</span></p>
 </div>
 
@@ -24,6 +25,9 @@ const label = {
 		border-bottom: 1px solid var(--paper-color-line-strong);
 	}
 	.heading-rune + :global(*) { margin-top: 24px; }
+	/* The letterhead (icon={false}, the stories): a block, so it spans the sheet under a floated rune; the story draws
+	   its own score along the bottom (src/styles/site.css, section 2). */
+	.heading-rune--letterhead { display: block; border-bottom: 0; }
 	.heading-rune p { margin: 0; display: grid; gap: 3px; }
 	.heading-rune b {
 		font: 600 13px / 1.3 var(--paper-font-family-title);

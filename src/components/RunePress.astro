@@ -1,0 +1,30 @@
+---
+/**
+ * A rune blind-debossed into the paper, no ink: the paper look's press (PressFilter, the one MarkPress and GlyphPress
+ * press with), drawn from the rune's shape alone and read from the `--paper-relief-mark-*` tokens of the element it
+ * sits in (the stories redefine them for the parchment, src/styles/site.css, section 2). The deep press from 80 px,
+ * the shallow one under it, as MarkPress. Decorative: the rune's name is printed beside it (HeadingRune), so relief is
+ * never a word's only sign. One id per rune and per page.
+ */
+import PressFilter from '@deramond.dev/astro/components/PressFilter.astro';
+import snowflake from '../assets/beginner-rune.svg?raw';
+import snowball from '../assets/intermediate-rune.svg?raw';
+import ice from '../assets/advanced-rune.svg?raw';
+
+interface Props { type: 'snowflake' | 'snowball' | 'ice'; size?: number; class?: string }
+const { type, size = 200, class: cls } = Astro.props;
+// The drawing inside the root <svg> (a 200 × 200 viewBox), scaled to the size; the root's fill (the ice rune's
+// fill="none", which keeps its outlines open) carries over to the group.
+const raw = { snowflake, snowball, ice }[type];
+const root = /<svg\b[^>]*>/.exec(raw)?.[0] ?? '';
+const fill = /\sfill="([^"]*)"/.exec(root)?.[1];
+const body = raw.replace(/^[\s\S]*?<svg\b[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+const locals = Astro.locals as { aoosRunePress?: number };
+const n = (locals.aoosRunePress = (locals.aoosRunePress ?? 0) + 1);
+const id = `aoos-rune-press-${n}`;
+---
+
+<svg class:list={['rune-press', cls]} width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden="true" focusable="false">
+	<defs><PressFilter id={id} press={size >= 80 ? 'large' : 'small'} /></defs>
+	<g filter={`url(#${id})`} transform={`scale(${size / 200})`} fill={fill} set:html={body} />
+</svg>
