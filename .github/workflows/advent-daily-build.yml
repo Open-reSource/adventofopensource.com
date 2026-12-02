@@ -1,28 +1,44 @@
-# In December, rebuild the site on Netlify every morning, so that the build opens the new day (src/advent.mjs).
-# 04:00 UTC is 05:00 in Paris (no daylight saving time in December). Scheduled runs can start late when GitHub is busy,
-# so a second run follows at 05:30: building twice changes nothing.
+# In December, open the day of the calendar every morning: if today's page is not live yet, trigger a production build
+# on Netlify, which makes the days up to today (src/advent.mjs, src/advent-daily-build.mjs).
+# GitHub's scheduled runs are best effort: they can start an hour late or be dropped, more often on the hour. So the
+# runs are spread over the morning at off minutes, each one looks before it builds, and a Netlify scheduled function
+# (netlify/functions/advent-daily-build.mjs) does the same at other minutes. Times are UTC, one hour behind Paris.
 # Needs the repository secret NETLIFY_BUILD_HOOK, the URL of a build hook on the production branch (Netlify: Site
 # configuration › Build & deploy › Continuous deployment › Build hooks).
 name: Advent daily build
 
 on:
   schedule:
-    - cron: '0 4 1-25 12 *'
-    - cron: '30 4 1-25 12 *'
+    - cron: '7 3 1-25 12 *'
+    - cron: '41 3 1-25 12 *'
+    - cron: '7 4 1-25 12 *'
+    - cron: '41 4 1-25 12 *'
+    - cron: '17 6 1-25 12 *'
+    - cron: '17 9 1-25 12 *'
   workflow_dispatch:
+    inputs:
+      force:
+        description: Build even if today's page is already live
+        type: boolean
+        default: false
 
-permissions: {}
+permissions:
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - name: Trigger the Netlify build
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: src
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+      - name: Open today's day
         env:
           NETLIFY_BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
-        run: |
-          if [ -z "$NETLIFY_BUILD_HOOK" ]; then
-            echo "::error::The NETLIFY_BUILD_HOOK secret is not set."
-            exit 1
-          fi
-          curl --fail --silent --show-error --request POST --data '{}' "$NETLIFY_BUILD_HOOK?trigger_title=Advent+daily+build"
+          FORCE: ${{ inputs.force && '--force' || '' }}
+        run: node src/advent-daily-build.mjs $FORCE
