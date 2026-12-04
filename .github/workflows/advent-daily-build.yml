@@ -37,6 +37,8 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
+          # package.json names pnpm, which this job doesn't install: without this, setup-node v5 looks for pnpm to cache.
+          package-manager-cache: false
       - name: Open today's day
         env:
           NETLIFY_BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
