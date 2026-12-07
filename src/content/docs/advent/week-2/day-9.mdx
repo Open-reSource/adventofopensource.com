@@ -82,7 +82,7 @@ Let's get started!
     As you create the file, GitHub might suggest popular actions from its marketplace. While exploring them can be useful for future projects, today we'll create a custom configuration.
     </Aside>
 
-    <ContentImage src={day09Snowflake01} alt="" />
+    <ContentImage src={day09Snowflake01} alt="The workflow file editor with .github/workflows/ci.yml typed as the path, an empty editor, the Marketplace panel on the right and the green Commit changes button at the top." />
 
 1. **Add a pre-built action.**
 
@@ -128,27 +128,27 @@ Let's get started!
 
     1. Next to your latest commit, **your should see an orange dot**, indicating that the workflow is running.
 
-        <ContentImage src={day09Snowflake02} alt="" />
+        <ContentImage src={day09Snowflake02} alt="The latest commit, chore: create ci.yml, with an orange dot beside it that means a check is still running." />
 
     1. Click on the dot or navigate to the _Actions_ tab in your repository to view workflow details.
 
         You can examine the logs for each step by clicking on the workflow's details.
 
-        <ContentImage src={day09Snowflake03} alt="" />
+        <ContentImage src={day09Snowflake03} alt="The checks popup titled Some checks haven't completed yet, listing Check spelling / spellcheck as queued, with a Details link on the right." />
 
     1. Once the workflow completes successfully, a **green checkmark** will appear next to your commit.
 
-        <ContentImage src={day09Snowflake04} alt="" />
+        <ContentImage src={day09Snowflake04} alt="The same commit, chore: create ci.yml, now with a green checkmark: the workflow passed." />
 
         Congratulations! Your spell-check automation is live.
 
     1. **If the workflow fails** (you'll see a red cross next to your commit), click to view the error logs.
 
-        <ContentImage src={day09Snowflake05} alt="" />
+        <ContentImage src={day09Snowflake05} alt="The commit docs: update README.md with spelling errors, with a red cross beside it: the workflow failed." />
 
-        <ContentImage src={day09Snowflake06} alt="" />
+        <ContentImage src={day09Snowflake06} alt="The checks popup titled All checks have failed, listing Check spelling / spellcheck as failing after 5s, with a Details link." />
 
-        <ContentImage src={day09Snowflake07} alt="" />
+        <ContentImage src={day09Snowflake07} alt="The failed workflow run page. In the log of the cspell-action step, the line to read says that README.md line 3 has the unknown word communitoq, and the last error line reports one spelling issue." />
 
         Address the issues mentioned in the logs and push the changes again to re-trigger the workflow.
 
