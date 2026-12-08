@@ -1,0 +1,80 @@
+---
+/**
+ * The docs route of @deramond.dev/astro (routes/docs.astro), copied so the days' pages can carry their own JSON-LD in
+ * <head>: the package's route has no way to add it. Same sidebar, neighbours, headings and edit link; the one addition is
+ * the `head` slot. The "Report a problem" link is off on this site
+ * (`docs.report` is not set), so it is left out. Drop this file once the theme lets a page add to its head.
+ */
+import { getCollection, render } from 'astro:content';
+import config from 'virtual:deramond/config';
+import DocsLayout from '@deramond.dev/astro/layouts/DocsLayout.astro';
+import { buildSidebar, neighbors, slugOf, pathOf, editedOn } from '@deramond.dev/astro/docs';
+import { execFileSync } from 'node:child_process';
+import { dayGraph, toJsonLd } from '../lib/day-jsonld.js';
+
+export const prerender = true;
+
+// The event's year: the days are dated in December of this year.
+const EVENT_YEAR = 2026;
+
+type Docs = NonNullable<typeof config.docs> & { route: string };
+
+export async function getStaticPaths() {
+	const d = config.docs as Docs;
+	const entries = (await getCollection(d.collection as never) as { id: string; data: any; filePath?: string }[]).filter((e) => !(import.meta.env.PROD && e.data.draft));
+	const sidebar = buildSidebar(entries, { base: config.base, route: d.route, group: d.group, sidebar: d.sidebar });
+	return entries.map((entry) => ({ params: { slug: slugOf(entry.id) }, props: { entry, sidebar, count: entries.length } }));
+}
+
+const { entry, sidebar, count } = Astro.props;
+const d = config.docs as Docs;
+const { Content, headings } = await render(entry as never);
+const data = entry.data;
+const { prev, next } = neighbors(sidebar, entry.id, data);
+const group = sidebar.find((g) => g.items.some((i) => i.id === entry.id));
+const file = entry.filePath;
+const edit = data.editUrl === false || !d.edit || !file ? undefined
+	: data.editUrl ?? `https://github.com/${d.edit.repo}/edit/${d.edit.branch ?? 'main'}/${d.edit.dir ? `${d.edit.dir.replace(/\/$/, '')}/` : ''}${file}`;
+// "Edited" date: the entry's `lastUpdated`, else the file's last commit, as the package's route does.
+const lastCommit = (f: string) => {
+	try { return execFileSync('git', ['log', '-1', '--format=%cs', '--', f], { cwd: config.root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim() || undefined; } catch { return undefined; }
+};
+const updated = d.lastUpdated ? editedOn(data.lastUpdated, () => (file ? lastCommit(file) : undefined)) : undefined;
+const card = pathOf(d.route, entry.id);
+const og = config.og ? `${config.base}${config.og.route}/${!card ? 'index' : slugOf(entry.id) ? card : `${card}/index`}.png` : undefined;
+
+// A day's page (advent/week-1/day-2) gets an Article; the About page has none.
+const day = /^advent\/week-\d+\/day-(\d+)$/.exec(entry.id);
+const origin = Astro.site ? new URL(config.base, Astro.site).href : undefined;
+const graph = day && origin && og
+	? dayGraph({
+		origin,
+		url: new URL(Astro.url.pathname, Astro.site).href,
+		image: new URL(og, Astro.site).href,
+		title: data.title,
+		description: data.description,
+		day: Number(day[1]),
+		year: EVENT_YEAR,
+	})
+	: undefined;
+---
+<DocsLayout
+	title={data.title}
+	description={data.description}
+	image={og}
+	sidebar={sidebar}
+	headings={headings}
+	toc={data.toc ?? true}
+	sectionNumbers={data.sectionNumbers}
+	pageCount={count}
+	eyebrow={group && sidebar.length > 1 ? { num: group.num, label: group.label } : undefined}
+	heading={data.title}
+	lead={data.hideDescription ? undefined : data.description}
+	editUrl={edit}
+	updated={updated}
+	prev={prev}
+	next={next}
+>
+	{graph && <script slot="head" type="application/ld+json" is:inline set:html={toJsonLd(graph)} />}
+	<Content />
+</DocsLayout>
