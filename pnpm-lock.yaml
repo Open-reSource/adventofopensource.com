@@ -57,8 +57,8 @@ importers:
         specifier: ^2.6.2
         version: 2.6.2
       opentype.js:
-        specifier: ^2.0.1
-        version: 2.0.1
+        specifier: ^2.0.2
+        version: 2.0.2
 
 packages:
 
@@ -1496,8 +1496,8 @@ packages:
   oniguruma-to-es@4.3.6:
     resolution: {integrity: sha512-csuQ9x3Yr0cEIs/Zgx/OEt9iBw9vqIunAPQkx19R/fiMq2oGVTgcMqO/V3Ybqefr1TBvosI6jU539ksaBULJyA==}
 
-  opentype.js@2.0.1:
-    resolution: {integrity: sha512-P4rQdJ4EY09DSqRk41cFK6Qo25bPVIZXOi23g4E9iJCTFXMsalX+QQfsaSepDAdGDmbO3LzYyF/ksiFDB9E+5Q==}
+  opentype.js@2.0.2:
+    resolution: {integrity: sha512-LliKRkSHBh8+muxnIv+d+C09WDH8KOJWttdsbRDpekgfSet0KkhbVVFPci+W8D+ijV52VhPvTipL+6FuYL0F+w==}
     hasBin: true
 
   p-limit@7.3.3:
@@ -2262,7 +2262,7 @@ snapshots:
       '@fontsource/roboto-mono': 5.3.0
       '@resvg/resvg-js': 2.6.2
       astro: 7.5.1(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1)
-      opentype.js: 2.0.1
+      opentype.js: 2.0.2
       pagefind: 1.5.2
       satori: 0.33.5
 
@@ -3351,7 +3351,7 @@ snapshots:
       regex: 6.1.0
       regex-recursion: 6.0.2
 
-  opentype.js@2.0.1: {}
+  opentype.js@2.0.2: {}
 
   p-limit@7.3.3:
     dependencies:
